@@ -23,7 +23,10 @@ export class SimpleEventEmitter {
   }
 
   once(event: string, listener: (...args: any[]) => void): this {
+    let fired = false;
     const wrapper = (...args: any[]) => {
+      if (fired) return;
+      fired = true;
       this.off(event, wrapper);
       listener(...args);
     };
